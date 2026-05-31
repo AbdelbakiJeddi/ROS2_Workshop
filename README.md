@@ -1,4 +1,4 @@
-# Feature 06: Robot Description Package (URDF)
+# Task 06: Robot Description Package (URDF)
 
 This branch covers creating a robot description package with URDF and visualizing it in RViz.
 
@@ -7,9 +7,9 @@ This branch covers creating a robot description package with URDF and visualizin
 ## Prerequisites
 
 Complete these branches first:
-- `feature/01-turtlesim` - ROS 2 basics
-- `feature/02-publisher-subscriber` - Nodes and topics
-- `feature/04-launch-files` - Launch system
+- `task/01-turtlesim` - ROS 2 basics
+- `task/02-publisher-subscriber` - Nodes and topics
+- `task/04-launch-files` - Launch system
 
 ---
 
@@ -146,7 +146,7 @@ Instead of primitive shapes (boxes, cylinders), you can use 3D models:
 
 ## What's Next: XACRO
 
-URDF files can become verbose and repetitive. The next branch (`feature/07-xacro`) introduces **XACRO (XML Macro)**, which lets you:
+URDF files can become verbose and repetitive. The next branch (`task/07-xacro`) introduces **XACRO (XML Macro)**, which lets you:
 - Define reusable macros (e.g., a wheel macro used twice)
 - Use properties and variables
 - Include other XACRO files for modular design

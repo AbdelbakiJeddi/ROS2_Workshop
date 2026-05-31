@@ -1,154 +1,136 @@
-# Task 06: Robot Description Package (URDF)
+# ROS 2 Introduction Workshop
 
-This branch covers creating a robot description package with URDF and visualizing it in RViz.
+Welcome to the **ROS 2 Introduction Workshop**! This repository provides a practical, hands-on introduction to ROS 2 with progressive lessons you can follow at your own pace.
+
+> **Note:** The `main` branch always contains the **latest task** (currently: Task 06 — URDF & RViz). To start from the beginning, checkout the earliest task branch.
+
+---
+
+## Workshop Objectives
+
+By the end of this workshop, you will:
+- Understand what ROS 2 is and why it's used in robotics
+- Master core concepts: nodes, topics, parameters, services, and URDF
+- Create and run your own ROS 2 nodes in Python
+- Build workspaces and launch multi-node systems
+- Describe and visualize a robot in RViz
 
 ---
 
 ## Prerequisites
 
-Complete these branches first:
-- `task/01-turtlesim` - ROS 2 basics
-- `task/02-publisher-subscriber` - Nodes and topics
-- `task/04-launch-files` - Launch system
+- **OS:** Ubuntu 22.04 or 24.04
+- **ROS 2:** Humble or Jazzy (LTS releases)
+- **Skills:** Basic terminal usage and Python fundamentals
 
----
+### Installation
 
-## Learning Objectives
+Follow the official guide: https://docs.ros.org/en/jazzy/Installation.html
 
-By the end of this branch, you will:
-- Understand what URDF is and why it's used
-- Create a robot description package
-- Define links and joints in URDF
-- Visualize your robot in RViz
-
----
-
-## What is URDF?
-
-**URDF (Unified Robot Description Format)** is an XML format that describes your robot's physical structure. It defines:
-- **Links** - Rigid bodies with visual geometry, collision properties, and inertia
-- **Joints** - Connections between links that define how they move relative to each other
-
-The robot is organized as a **tree of coordinate frames**, where each link has its own coordinate system and joints define the parent-child relationships.
-
----
-
-## Understanding Links
-
-A **link** represents a rigid body in your robot. Each link can have:
-
-| Element | Purpose |
-|---------|---------|
-| `<visual>` | What you see in RViz (geometry, color, origin) |
-| `<collision>` | Simplified shape for physics/collision detection |
-| `<inertial>` | Mass and inertia properties for simulation |
-
-### Simple Link Example
-
-```xml
-<link name="base_link">
-    <visual>
-        <geometry>
-            <box size="0.4 0.3 0.1"/>
-        </geometry>
-        <origin xyz="0 0 0.05" rpy="0 0 0"/>
-        <material name="blue">
-            <color rgba="0 0 0.8 1"/>
-        </material>
-    </visual>
-</link>
+After installing, source ROS 2:
+```bash
+source /opt/ros/jazzy/setup.bash
 ```
 
-This creates a blue box (0.4m x 0.3m x 0.1m) positioned 5cm above the origin.
-
 ---
 
-## Understanding Joints
+## Workshop Structure
 
-A **joint** connects two links and defines their relative motion:
+This workshop is organized as **progressive task branches**. Each branch builds on the previous one:
 
-| Joint Type | Behavior |
-|------------|----------|
-| `fixed` | No movement - links are rigidly attached |
-| `continuous` | Infinite rotation (wheels) |
-| `revolute` | Limited rotation with min/max limits |
-| `prismatic` | Sliding linear motion |
+| Branch | Topic | What You'll Learn |
+|--------|-------|-------------------|
+| `task/02-publisher-subscriber` | Communication | Create pub/sub nodes in Python |
+| `task/03-parameters` | Runtime Config | Use ROS 2 parameters for dynamic behavior |
+| `task/04-launch-files` | System Startup | Launch multiple nodes together |
+| `task/05-services` | Request/Response | Synchronous communication pattern |
+| `task/06-urdf` | Robot Description | URDF, RViz visualization, TF frames |
 
-### Simple Joint Example
+> **`main` always tracks the latest task branch.** Checkout an earlier branch to start from a specific step.
 
-```xml
-<joint name="wheel_joint" type="continuous">
-    <parent link="base_link"/>
-    <child link="wheel_link"/>
-    <origin xyz="0 -0.15 0.05" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-</joint>
-```
-
-This attaches `wheel_link` to `base_link`, positioned 15cm to the left, rotating around the Y-axis.
-
----
-
-## The Robot
-
-Open `my_robot_description/urdf/my_robot.urdf` to see the complete robot definition. It defines a differential drive robot with:
-- A base link (box)
-- Two wheels (cylinders) connected via continuous joints
-
----
-
-## Launch File
-
-To visualize the robot, you need three essential nodes running together. Create a launch file that starts:
-
-| Node | Package | Purpose |
-|------|---------|---------|
-| `joint_state_publisher` | joint_state_publisher | Publishes joint positions |
-| `robot_state_publisher` | robot_state_publisher | Reads URDF and publishes TF transforms |
-| `rviz2` | rviz2 | 3D visualization |
-
-See `my_robot_description/launch/view_robot.launch.py` for the complete implementation.
-
----
-
-## Build and Run
+### How to Navigate
 
 ```bash
-cd ~/ros2_ws
-colcon build
+# Clone and start from the beginning
+git clone <repo-url>
+cd ros2_ws/src
+git checkout task/02-publisher-subscriber   # Start here
+
+# Or stay on main for the latest content
+git checkout main
+```
+
+---
+
+## Workspace Layout
+
+```
+ros2_ws/
+├── src/
+│   ├── core/                       # Core ROS 2 example packages
+│   │   └── py_example/             # Python pub/sub, params, services
+│   └── robots/                     # Robot description packages
+│       └── my_robot_description/   # URDF, meshes, RViz config
+├── build/                          # Build artifacts (auto-generated)
+├── install/                        # Installed packages (auto-generated)
+└── log/                            # Log files
+```
+
+---
+
+## Quick Reference
+
+### Build & Run
+
+```bash
+# Build workspace
+cd ~/ros2_ws && colcon build
 source install/setup.bash
-ros2 launch my_robot_description view_robot.launch.py
+
+# Run nodes
+ros2 run py_example talker          # Publisher
+ros2 run py_example listener        # Subscriber
+ros2 run py_example talker_params   # Publisher with parameters
+
+# Launch files
+ros2 launch py_example example.launch.py     # Publisher + Subscriber
+ros2 launch py_example services.launch.py    # Service server + client
+ros2 launch my_robot_description view_robot.launch.py  # RViz visualization
+```
+
+### Explore the System
+
+```bash
+ros2 node list
+ros2 topic list
+ros2 topic echo <topic_name>
+ros2 service list
+ros2 param dump <node_name>
 ```
 
 ---
 
-## Using 3D Meshes (STL files)
+## Current Task: 06 — URDF & RViz
 
-Instead of primitive shapes (boxes, cylinders), you can use 3D models:
+The latest content on `main` covers **Robot Description with URDF**:
+- Creating a robot description package
+- Defining links and joints in URDF
+- Visualizing a differential drive robot in RViz
+- Understanding TF coordinate frames
 
-```xml
-<link name="base_link">
-    <visual>
-        <geometry>
-            <mesh filename="package://my_robot_description/meshes/base.stl"
-                  scale="0.001 0.001 0.001"/>
-        </geometry>
-    </visual>
-</link>
-```
-
-**Key points:**
-- Supported formats: `.stl`, `.dae` (Collada), `.obj`
-- The `scale` attribute converts from millimeters (CAD default) to meters (ROS standard)
-- Place mesh files in the `meshes/` directory of your package
+See `robots/my_robot_description/` for the full implementation.
 
 ---
 
-## What's Next: XACRO
+## Resources
 
-URDF files can become verbose and repetitive. The next branch (`task/07-xacro`) introduces **XACRO (XML Macro)**, which lets you:
-- Define reusable macros (e.g., a wheel macro used twice)
-- Use properties and variables
-- Include other XACRO files for modular design
+- **Official Docs:** https://docs.ros.org/
+- **ROS 2 Tutorials:** https://docs.ros.org/en/jazzy/Tutorials.html
+- **Discourse Forum:** https://discourse.ros.org/
+- **ROS 2 on GitHub:** https://github.com/ros2/ros2
 
-This simplifies complex robot descriptions significantly.
+---
+
+## License
+
+This material is provided under the Apache 2.0 License. Feel free to use, modify, and share for your learning and teaching purposes.

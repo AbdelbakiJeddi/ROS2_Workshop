@@ -1,0 +1,8 @@
+# Request a target position for the robot
+float64 target_x
+float64 target_y
+
+---
+# Response
+bool success
+string message

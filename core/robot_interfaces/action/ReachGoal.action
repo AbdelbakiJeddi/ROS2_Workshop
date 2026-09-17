@@ -1,0 +1,15 @@
+# Goal: move the robot to a target position
+float64 target_x
+float64 target_y
+
+---
+# Feedback: current progress while moving
+float64 current_x
+float64 current_y
+float32 progress   # 0.0 .. 1.0
+
+---
+# Result: final outcome
+bool success
+float64 final_x
+float64 final_y

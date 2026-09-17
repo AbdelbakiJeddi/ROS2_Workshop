@@ -3,9 +3,9 @@
 <package format="3">
   <name>py_example</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>ROS 2 examples: topics, parameters, launch files, and services</description>
   <maintainer email="jeddiabdelbaki3@gmail.com">abok</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
   <depend>std_msgs</depend>
